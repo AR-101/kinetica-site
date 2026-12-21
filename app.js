@@ -158,6 +158,11 @@
     const d = $('#v-desc'); d.hidden = !it.description; d.textContent = it.description || '';
     const s = $('#v-source'); s.hidden = !it.source;
     if (it.source) s.innerHTML = `From <a href="${esc(it.source.url || '#')}" target="_blank" rel="noopener">${esc(it.source.label || 'Telegram')}</a>${it.added ? `, added ${esc(new Date(it.added).toLocaleDateString())}` : ''}`;
+    const links = (it.links || []).filter((l) => !it.source || l.url !== it.source.url);
+    if (it.source && (links.length || it.codeNote)) {
+      s.innerHTML += `<span class="v-links">${links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || 'Link')}</a>`).join('')}</span>`
+        + (it.codeNote ? `<span class="v-note">${esc(it.codeNote)}</span>` : '');
+    }
     loadInside(it);
     $('#v-stack').innerHTML = it.stack.map((s) => `<li>${esc(s)}</li>`).join('');
     $('#v-ref').textContent = ref(it);
