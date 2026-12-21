@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kinetica</title>
+  <meta name="description" content="A live gallery of every animation in the AR Awwwards Pack.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d4ff3a'/%3E%3Cpath d='M10 8v16M10 16l10-8M10 16l10 8' stroke='%23111' stroke-width='3.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./" data-cat="all"><span class="mark" aria-hidden="true">K</span><span class="brand-name" data-site-name>Kinetica</span></a>
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search names, stacks, numbers" autocomplete="off" aria-label="Search components">
+      <kbd>/</kbd>
+    </label>
+    <div class="top-actions">
+      <button id="autoplay" class="ghost" aria-pressed="false" title="Play every preview that is on screen">Autoplay off</button>
+      <button id="refresh" class="ghost" title="Rescan the pack folder now">Rescan</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow" id="eyebrow">AR Awwwards Pack</p>
+      <h1><span data-site-name>Kinetica</span><span class="dot">.</span></h1>
+      <p class="tagline" id="tagline"></p>
+      <dl class="stats">
+        <div><dt>Components</dt><dd id="stat-total">0</dd></div>
+        <div><dt>Categories</dt><dd id="stat-cats">0</dd></div>
+        <div><dt>New</dt><dd id="stat-new">0</dd></div>
+      </dl>
+    </section>
+
+    <nav class="cats" id="cats" aria-label="Categories"></nav>
+
+    <div class="toolbar">
+      <h2 id="section-title">All components</h2>
+      <div class="filters">
+        <select id="stack" aria-label="Filter by stack"><option value="">Any stack</option></select>
+        <select id="sort" aria-label="Sort">
+          <option value="cat">By category</option>
+          <option value="new">New first</option>
+          <option value="name">A to Z</option>
+        </select>
+        <span class="count" id="count"></span>
+      </div>
+    </div>
+
+    <section class="grid" id="grid" aria-live="polite"></section>
+    <p class="empty" id="empty" hidden>Nothing matches that. Try a shorter search.</p>
+  </main>
+
+  <footer class="foot">
+    <span><span data-site-name>Kinetica</span> is rebuilt from the pack automatically, so new components appear here on their own.</span>
+    <span id="scanned"></span>
+  </footer>
+
+  <dialog id="viewer" aria-label="Component preview">
+    <div class="viewer-inner">
+      <div class="viewer-media">
+        <video id="viewer-video" controls loop muted playsinline></video>
+        <img id="viewer-image" alt="" hidden>
+        <div class="viewer-empty" id="viewer-empty" hidden><span>No preview yet</span><small>See what's inside on the right</small></div>
+        <button class="nav prev" id="prev" aria-label="Previous component">&#8592;</button>
+        <button class="nav next" id="next" aria-label="Next component">&#8594;</button>
+      </div>
+      <aside class="viewer-info">
+        <button class="close" id="close" aria-label="Close">&#10005;</button>
+        <p class="code" id="v-code"></p>
+        <h3 id="v-name"></h3>
+        <p class="v-cat" id="v-cat"></p>
+        <ul class="chips" id="v-stack"></ul>
+        <div class="v-actions">
+          <button id="copy" class="primary">Copy reference</button>
+          <button id="reveal" class="ghost">Open folder</button>
+        </div>
+        <p class="v-desc" id="v-desc" hidden></p>
+        <p class="v-source" id="v-source" hidden></p>
+        <details class="inside" id="v-inside" hidden>
+          <summary>What's inside</summary>
+          <pre class="notes" id="v-notes" hidden></pre>
+          <div id="v-files"></div>
+        </details>
+        <p class="hint">Tell Claude "<span id="v-ref"></span>" and it will pull this one straight from the pack.</p>
+        <p class="keys"><kbd>&#8592;</kbd> <kbd>&#8594;</kbd> to browse, <kbd>Esc</kbd> to close</p>
+      </aside>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script>window.KINETICA_STATIC = true;</script>
+  <script src="app.js"></script>
+</body>
+</html>
