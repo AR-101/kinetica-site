@@ -201,8 +201,25 @@
   $('#next').onclick = () => open((current + 1) % view.length);
   $('#copy').onclick = async () => {
     const it = view[current]; if (!it) return;
-    try { await navigator.clipboard.writeText(ref(it)); toast(`Copied "${ref(it)}"`); } catch { toast(ref(it)); }
+    const ok = await copyText(ref(it));
+    const b = $('#copy');
+    b.textContent = ok ? 'Copied' : 'Press Ctrl+C';
+    clearTimeout(b.t); b.t = setTimeout(() => { b.textContent = 'Copy reference'; }, 1800);
+    toast(ok ? `Copied "${ref(it)}"` : `Could not copy. Reference: ${ref(it)}`);
+    if (!ok) getSelection().selectAllChildren($('#v-ref'));
   };
+  // Some browsers block the clipboard API, so fall back to the older copy command.
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch { /* try the fallback */ }
+    const box = document.createElement('textarea');
+    box.value = text; box.readOnly = true; box.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    (viewer.open ? viewer : document.body).append(box); // outside an open dialog nothing can be selected
+    box.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { /* blocked too */ }
+    box.remove(); $('#copy').focus();
+    return ok;
+  }
   $('#reveal').onclick = async () => {
     const it = view[current]; if (!it) return;
     const r = await fetch(`/api/reveal?category=${encodeURIComponent(it.category)}&number=${encodeURIComponent(it.number)}`, { method: 'POST' });
@@ -210,7 +227,10 @@
   };
 
   function toast(msg) {
-    const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    const t = $('#toast');
+    const home = viewer.open ? viewer : document.body; // an open dialog covers everything outside it
+    if (t.parentNode !== home) { home.append(t); t.offsetWidth; }
+    t.textContent = msg; t.classList.add('show');
     clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 1800);
   }
 
